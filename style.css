@@ -66,7 +66,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .controles-busca input,
@@ -82,6 +82,22 @@ main {
 .controles-busca input {
   flex: 1;
   min-width: 220px;
+}
+
+.btn-limpar {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #e2e8f0;
+  color: #1f2937;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.contador-itens {
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+  color: #4b5563;
 }
 
 .lista-itens {
@@ -103,6 +119,7 @@ main {
   width: 100%;
   height: 260px;
   object-fit: cover;
+  background-color: #e5e7eb;
 }
 
 .card-conteudo {

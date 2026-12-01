@@ -35,6 +35,8 @@ const listaItensEl = document.getElementById("lista-itens");
 const botoesFiltro = document.querySelectorAll(".filtros button");
 const campoBusca = document.getElementById("campo-busca");
 const filtroCategoria = document.getElementById("filtro-categoria");
+const btnLimparFiltros = document.getElementById("btn-limpar-filtros");
+const contadorItensEl = document.getElementById("contador-itens");
 
 let filtroTipoAtual = "todos";
 let filtroCategoriaAtual = "todas";
@@ -65,6 +67,23 @@ function destacarBotaoAtivo(tipoSelecionado) {
   });
 }
 
+function atualizarVisibilidadeBotaoLimpar() {
+  const temFiltroAtivo =
+    filtroTipoAtual !== "todos" ||
+    filtroCategoriaAtual !== "todas" ||
+    termoBuscaAtual.trim() !== "";
+
+  btnLimparFiltros.hidden = !temFiltroAtivo;
+}
+
+function atualizarContador(quantidade) {
+  if (quantidade === 1) {
+    contadorItensEl.textContent = "Mostrando 1 item disponível";
+  } else {
+    contadorItensEl.textContent = `Mostrando ${quantidade} itens disponíveis`;
+  }
+}
+
 function itemCorrespondeAosFiltros(item) {
   const bateTipo = filtroTipoAtual === "todos" || item.tipo === filtroTipoAtual;
   const bateCategoria =
@@ -90,8 +109,10 @@ function itemCorrespondeAosFiltros(item) {
 
 function renderizarItens() {
   listaItensEl.innerHTML = "";
+  atualizarVisibilidadeBotaoLimpar();
 
   const itensFiltrados = itens.filter(itemCorrespondeAosFiltros);
+  atualizarContador(itensFiltrados.length);
 
   if (itensFiltrados.length === 0) {
     listaItensEl.innerHTML = "<p>Nenhum item encontrado com esses filtros.</p>";
@@ -138,6 +159,16 @@ campoBusca.addEventListener("input", (evento) => {
 
 filtroCategoria.addEventListener("change", (evento) => {
   filtroCategoriaAtual = evento.target.value;
+  renderizarItens();
+});
+
+btnLimparFiltros.addEventListener("click", () => {
+  filtroTipoAtual = "todos";
+  filtroCategoriaAtual = "todas";
+  termoBuscaAtual = "";
+  campoBusca.value = "";
+  filtroCategoria.value = "todas";
+  destacarBotaoAtivo(filtroTipoAtual);
   renderizarItens();
 });
 
