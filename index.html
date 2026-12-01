@@ -16,7 +16,42 @@
   <main>
     <section id="catalogo">
       <h2>Itens disponíveis</h2>
-      <p>Em breve os livros aparecerão aqui.</p>
+
+      <div class="filtros">
+        <button type="button" data-filtro="todos">Todos</button>
+        <button type="button" data-filtro="venda">Venda</button>
+        <button type="button" data-filtro="troca">Troca</button>
+        <button type="button" data-filtro="doacao">Doação</button>
+      </div>
+
+      <div class="lista-itens" id="lista-itens">
+        
+        <article class="card">
+          <img src="https://via.placeholder.com/200x280?text=Capa+do+Manga" alt="Capa do mangá Naruto Vol. 1">
+          
+          <div class="card-conteudo">
+            <span class="badge venda">Venda - R$ 20,00</span>
+            <span class="categoria">Mangá</span>
+            <h3>Naruto - Volume 1</h3>
+            <p class="localizacao">Centro - Caucaia/CE</p>
+            <p class="descricao">Em ótimo estado, sem páginas rasgadas.</p>
+            
+            <a 
+              href="https://wa.me/5585999999999?text=Ol%C3%A1!%20Vi%20o%20item%20Naruto%20-%20Volume%201%20no%20Acervo%20Livre%20e%20tenho%20interesse." 
+              target="_blank" 
+              class="btn-whatsapp">
+              Tenho interesse (WhatsApp)
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="anunciar">
+      <h2>Quer desapegar de algum item?</h2>
+      <p>Preencha o formulário rápido e seu livro, HQ ou mangá entrará no catálogo.</p>
+      <a href="#" target="_blank">Enviar meu anúncio</a>
     </section>
   </main>
 
