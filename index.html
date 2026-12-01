@@ -25,28 +25,23 @@
         <button type="button" data-filtro="doacao">Doação</button>
       </div>
 
-      <div class="lista-itens" id="lista-itens">
-        
-        <article class="card">
-          <img src="https://via.placeholder.com/200x280?text=Capa+do+Manga" alt="Capa do mangá Naruto Vol. 1">
-          
-          <div class="card-conteudo">
-            <span class="badge venda">Venda - R$ 20,00</span>
-            <span class="categoria">Mangá</span>
-            <h3>Naruto - Volume 1</h3>
-            <p class="localizacao">Centro - Caucaia/CE</p>
-            <p class="descricao">Em ótimo estado, sem páginas rasgadas.</p>
-            
-            <a 
-              href="https://wa.me/5585999999999?text=Ol%C3%A1!%20Vi%20o%20item%20Naruto%20-%20Volume%201%20no%20Acervo%20Livre%20e%20tenho%20interesse." 
-              target="_blank" 
-              class="btn-whatsapp">
-              Tenho interesse (WhatsApp)
-            </a>
-          </div>
-        </article>
+      <div class="controles-busca">
+        <input
+          type="search"
+          id="campo-busca"
+          placeholder="Buscar por título, bairro ou descrição..."
+          aria-label="Buscar itens no catálogo"
+        >
 
+        <select id="filtro-categoria" aria-label="Filtrar por categoria">
+          <option value="todas">Todas as categorias</option>
+          <option value="Livro">Livro</option>
+          <option value="HQ">HQ</option>
+          <option value="Mangá">Mangá</option>
+        </select>
       </div>
+
+      <div class="lista-itens" id="lista-itens"></div>
     </section>
 
     <section id="anunciar">
@@ -59,6 +54,7 @@
   <footer>
     <p>Acervo Livre - Conectando leitores da região.</p>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>

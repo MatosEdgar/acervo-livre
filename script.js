@@ -33,6 +33,12 @@ const itens = [
 
 const listaItensEl = document.getElementById("lista-itens");
 const botoesFiltro = document.querySelectorAll(".filtros button");
+const campoBusca = document.getElementById("campo-busca");
+const filtroCategoria = document.getElementById("filtro-categoria");
+
+let filtroTipoAtual = "todos";
+let filtroCategoriaAtual = "todas";
+let termoBuscaAtual = "";
 
 function obterEtiquetaTipo(item) {
   if (item.tipo === "venda") {
@@ -49,16 +55,46 @@ function criarLinkWhatsApp(item) {
   return `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 }
 
-function renderizarItens(filtro = "todos") {
+function destacarBotaoAtivo(tipoSelecionado) {
+  botoesFiltro.forEach((botao) => {
+    if (botao.dataset.filtro === tipoSelecionado) {
+      botao.classList.add("ativo");
+    } else {
+      botao.classList.remove("ativo");
+    }
+  });
+}
+
+function itemCorrespondeAosFiltros(item) {
+  const bateTipo = filtroTipoAtual === "todos" || item.tipo === filtroTipoAtual;
+  const bateCategoria =
+    filtroCategoriaAtual === "todas" || item.categoria === filtroCategoriaAtual;
+
+  const textoBusca = termoBuscaAtual.trim().toLowerCase();
+  if (!textoBusca) {
+    return bateTipo && bateCategoria;
+  }
+
+  const conteudoItem = [
+    item.titulo,
+    item.categoria,
+    item.localizacao,
+    item.descricao
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  const bateBusca = conteudoItem.includes(textoBusca);
+  return bateTipo && bateCategoria && bateBusca;
+}
+
+function renderizarItens() {
   listaItensEl.innerHTML = "";
 
-  const itensFiltrados = itens.filter((item) => {
-    if (filtro === "todos") return true;
-    return item.tipo === filtro;
-  });
+  const itensFiltrados = itens.filter(itemCorrespondeAosFiltros);
 
   if (itensFiltrados.length === 0) {
-    listaItensEl.innerHTML = "<p>Nenhum item encontrado nessa categoria no momento.</p>";
+    listaItensEl.innerHTML = "<p>Nenhum item encontrado com esses filtros.</p>";
     return;
   }
 
@@ -89,9 +125,21 @@ function renderizarItens(filtro = "todos") {
 
 botoesFiltro.forEach((botao) => {
   botao.addEventListener("click", () => {
-    const filtroSelecionado = botao.dataset.filtro;
-    renderizarItens(filtroSelecionado);
+    filtroTipoAtual = botao.dataset.filtro;
+    destacarBotaoAtivo(filtroTipoAtual);
+    renderizarItens();
   });
 });
 
-renderizarItens("todos");
+campoBusca.addEventListener("input", (evento) => {
+  termoBuscaAtual = evento.target.value;
+  renderizarItens();
+});
+
+filtroCategoria.addEventListener("change", (evento) => {
+  filtroCategoriaAtual = evento.target.value;
+  renderizarItens();
+});
+
+destacarBotaoAtivo(filtroTipoAtual);
+renderizarItens();

@@ -159,3 +159,31 @@ footer {
   background-color: #dcfce7;
   color: #15803d;
 }
+
+.controles-busca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.controles-busca input,
+.controles-busca select {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-size: 0.95rem;
+}
+
+.controles-busca input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filtros button.ativo {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+}
