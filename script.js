@@ -11,7 +11,7 @@ const itens = [
     descricao: "Em ótimo estado, sem páginas rasgadas.",
     imagem: "https://via.placeholder.com/200x280?text=Naruto+Vol+1",
     whatsapp: "5585999999999",
-    disponivel: true
+    disponivel: false
   },
   {
     titulo: "Dom Casmurro",
@@ -22,7 +22,7 @@ const itens = [
     descricao: "Troco por ficção científica ou suspense.",
     imagem: "https://via.placeholder.com/200x280?text=Dom+Casmurro",
     whatsapp: "5585999999999",
-    disponivel: true
+    disponivel: false
   },
   {
     titulo: "Batman: Ano Um",
@@ -33,7 +33,7 @@ const itens = [
     descricao: "Doação para quem curte quadrinhos clássicos.",
     imagem: "https://via.placeholder.com/200x280?text=Batman+Ano+Um",
     whatsapp: "5585999999999",
-    disponivel: true
+    disponivel: false
   },
   {
     titulo: "Vagabond - volume 1",
