@@ -3,39 +3,6 @@ const IMAGEM_PADRAO =
 
 const itens = [
   {
-    titulo: "Naruto - Volume 1",
-    categoria: "Mangá",
-    tipo: "venda",
-    preco: "R$ 20,00",
-    localizacao: "Centro - Caucaia/CE",
-    descricao: "Em ótimo estado, sem páginas rasgadas.",
-    imagem: "https://via.placeholder.com/200x280?text=Naruto+Vol+1",
-    whatsapp: "5585999999999",
-    disponivel: false
-  },
-  {
-    titulo: "Dom Casmurro",
-    categoria: "Livro",
-    tipo: "troca",
-    preco: "",
-    localizacao: "Aldeota - Fortaleza/CE",
-    descricao: "Troco por ficção científica ou suspense.",
-    imagem: "https://via.placeholder.com/200x280?text=Dom+Casmurro",
-    whatsapp: "5585999999999",
-    disponivel: false
-  },
-  {
-    titulo: "Batman: Ano Um",
-    categoria: "HQ",
-    tipo: "doacao",
-    preco: "",
-    localizacao: "Parangaba - Fortaleza/CE",
-    descricao: "Doação para quem curte quadrinhos clássicos.",
-    imagem: "https://via.placeholder.com/200x280?text=Batman+Ano+Um",
-    whatsapp: "5585999999999",
-    disponivel: false
-  },
-  {
     titulo: "Vagabond - volume 1",
     categoria: "Mangá",
     tipos: ["venda", "troca"],
@@ -60,17 +27,6 @@ const itens = [
     whatsapp: "5585981919856",
     disponivel: true
   },
-  {
-    titulo: "Dragon Ball",
-    categoria: "Mangá",
-    tipo: "venda",
-    preco: "15,00",
-    localizacao: "Floriano Peixoto",
-    descricao: "Em ótimo estado de conservação.",
-    imagem: "imagens/goku.jpg",
-    whatsapp: "5585988465875",
-    disponivel: true
-  }
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
