@@ -3,17 +3,6 @@ const IMAGEM_PADRAO =
 
 const itens = [
   {
-    titulo: "Os Senhores dos Anéis",
-    categoria: "Livro",
-    tipo: "troca",
-    preco: "",
-    localizacao: "Caucaia - Jurema",
-    descricao: "Livro perfeitamente conservado. Sem marcas de uso.",
-    imagem: "imagens/osdosaneis.jpeg",
-    whatsapp: "5585981919856",
-    disponivel: true
-  },
-    {
     titulo: "Vagabond - volume do 1 ao 7",
     categoria: "Mangá",
     tipos: ["venda", "troca"],
