@@ -7,7 +7,7 @@ const itens = [
     localizacao: "Centro - Caucaia/CE",
     descricao: "Em ótimo estado, sem páginas rasgadas.",
     imagem: "https://via.placeholder.com/200x280?text=Naruto+Vol+1",
-    whatsapp: "5585988465875"
+    whatsapp: "5585999999999"
   },
   {
     titulo: "Dom Casmurro",
@@ -17,7 +17,7 @@ const itens = [
     localizacao: "Aldeota - Fortaleza/CE",
     descricao: "Troco por ficção científica ou suspense.",
     imagem: "https://via.placeholder.com/200x280?text=Dom+Casmurro",
-    whatsapp: "5585988465875"
+    whatsapp: "5585999999999"
   },
   {
     titulo: "Batman: Ano Um",
@@ -27,7 +27,7 @@ const itens = [
     localizacao: "Parangaba - Fortaleza/CE",
     descricao: "Doação para quem curte quadrinhos clássicos.",
     imagem: "https://via.placeholder.com/200x280?text=Batman+Ano+Um",
-    whatsapp: "5585988465875"
+    whatsapp: "5585999999999"
   }
 ];
 
@@ -55,6 +55,30 @@ function obterEtiquetaTipo(item) {
 function criarLinkWhatsApp(item) {
   const mensagem = `Olá! Vi o item "${item.titulo}" no Acervo Livre e tenho interesse.`;
   return `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+}
+
+function criarCardItem(item) {
+  const etiqueta = obterEtiquetaTipo(item);
+  const linkZap = criarLinkWhatsApp(item);
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  card.innerHTML = `
+    <img src="${item.imagem}" alt="Capa de ${item.titulo}">
+    <div class="card-conteudo">
+      <span class="badge ${etiqueta.classe}">${etiqueta.texto}</span>
+      <span class="categoria">${item.categoria}</span>
+      <h3>${item.titulo}</h3>
+      <p class="localizacao">${item.localizacao}</p>
+      <p class="descricao">${item.descricao}</p>
+      <a href="${linkZap}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+        Tenho interesse (WhatsApp)
+      </a>
+    </div>
+  `;
+
+  return card;
 }
 
 function destacarBotaoAtivo(tipoSelecionado) {
@@ -120,28 +144,19 @@ function renderizarItens() {
   }
 
   itensFiltrados.forEach((item) => {
-    const etiqueta = obterEtiquetaTipo(item);
-    const linkZap = criarLinkWhatsApp(item);
-
-    const card = document.createElement("article");
-    card.className = "card";
-
-    card.innerHTML = `
-      <img src="${item.imagem}" alt="Capa de ${item.titulo}">
-      <div class="card-conteudo">
-        <span class="badge ${etiqueta.classe}">${etiqueta.texto}</span>
-        <span class="categoria">${item.categoria}</span>
-        <h3>${item.titulo}</h3>
-        <p class="localizacao">${item.localizacao}</p>
-        <p class="descricao">${item.descricao}</p>
-        <a href="${linkZap}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-          Tenho interesse (WhatsApp)
-        </a>
-      </div>
-    `;
-
+    const card = criarCardItem(item);
     listaItensEl.appendChild(card);
   });
+}
+
+function limparTodosFiltros() {
+  filtroTipoAtual = "todos";
+  filtroCategoriaAtual = "todas";
+  termoBuscaAtual = "";
+  campoBusca.value = "";
+  filtroCategoria.value = "todas";
+  destacarBotaoAtivo(filtroTipoAtual);
+  renderizarItens();
 }
 
 botoesFiltro.forEach((botao) => {
@@ -162,15 +177,7 @@ filtroCategoria.addEventListener("change", (evento) => {
   renderizarItens();
 });
 
-btnLimparFiltros.addEventListener("click", () => {
-  filtroTipoAtual = "todos";
-  filtroCategoriaAtual = "todas";
-  termoBuscaAtual = "";
-  campoBusca.value = "";
-  filtroCategoria.value = "todas";
-  destacarBotaoAtivo(filtroTipoAtual);
-  renderizarItens();
-});
+btnLimparFiltros.addEventListener("click", limparTodosFiltros);
 
 destacarBotaoAtivo(filtroTipoAtual);
 renderizarItens();
