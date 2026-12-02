@@ -49,7 +49,16 @@ const itens = [
     imagem: "imagens/osdosaneis.jpeg",
     whatsapp: "5585981919856"
   },
-
+  {
+    titulo: "Dragon Ball",
+    categoria: "Mangá",
+    tipo: "venda",
+    preco: "15,00",
+    localizacao: "Floriano Peixoto",
+    descricao: "Em ótimo estado de conservação.",
+    imagem: "imagens/goku.jpg",
+    whatsapp: "5585988465875"
+  },
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
