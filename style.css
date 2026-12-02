@@ -222,8 +222,13 @@ h2 {
   color: #4b5563;
 }
 
-.btn-whatsapp {
+.acoes-card {
   margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.btn-whatsapp {
   display: inline-block;
   text-align: center;
   text-decoration: none;
@@ -233,6 +238,19 @@ h2 {
   border-radius: 6px;
   font-weight: bold;
   font-size: 0.92rem;
+}
+
+.btn-compartilhar {
+  display: inline-block;
+  text-align: center;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.88rem;
+  cursor: pointer;
 }
 
 #anunciar {
@@ -319,6 +337,12 @@ h2 {
   gap: 8px;
 }
 
+.modal-acoes {
+  margin-top: 4px;
+  display: grid;
+  gap: 8px;
+}
+
 .modal-galeria {
   display: grid;
   gap: 10px;
@@ -358,6 +382,7 @@ h2 {
 
 .btn-navegar-foto:hover,
 .btn-whatsapp:hover,
+.btn-compartilhar:hover,
 .filtros button:hover {
   filter: brightness(0.96);
 }

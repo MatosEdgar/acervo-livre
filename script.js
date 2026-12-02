@@ -10,7 +10,8 @@ const itens = [
     localizacao: "Centro - Caucaia/CE",
     descricao: "Em ótimo estado, sem páginas rasgadas.",
     imagem: "https://via.placeholder.com/200x280?text=Naruto+Vol+1",
-    whatsapp: "5585999999999"
+    whatsapp: "5585999999999",
+    disponivel: true
   },
   {
     titulo: "Dom Casmurro",
@@ -20,7 +21,8 @@ const itens = [
     localizacao: "Aldeota - Fortaleza/CE",
     descricao: "Troco por ficção científica ou suspense.",
     imagem: "https://via.placeholder.com/200x280?text=Dom+Casmurro",
-    whatsapp: "5585999999999"
+    whatsapp: "5585999999999",
+    disponivel: true
   },
   {
     titulo: "Batman: Ano Um",
@@ -30,7 +32,8 @@ const itens = [
     localizacao: "Parangaba - Fortaleza/CE",
     descricao: "Doação para quem curte quadrinhos clássicos.",
     imagem: "https://via.placeholder.com/200x280?text=Batman+Ano+Um",
-    whatsapp: "5585999999999"
+    whatsapp: "5585999999999",
+    disponivel: true
   },
   {
     titulo: "Vagabond - volume 1",
@@ -43,7 +46,8 @@ const itens = [
       "imagens/Frente_Vagabond_1.jpeg",
       "imagens/costa_vagabond_1.jpeg"
     ],
-    whatsapp: "5585981919856"
+    whatsapp: "5585981919856",
+    disponivel: true
   },
   {
     titulo: "Os Senhores dos Anéis",
@@ -53,7 +57,8 @@ const itens = [
     localizacao: "Caucaia - Jurema",
     descricao: "Livro perfeitamente conservado. Sem marcas de uso.",
     imagem: "imagens/osdosaneis.jpeg",
-    whatsapp: "5585981919856"
+    whatsapp: "5585981919856",
+    disponivel: true
   },
   {
     titulo: "Dragon Ball",
@@ -63,7 +68,8 @@ const itens = [
     localizacao: "Floriano Peixoto",
     descricao: "Em ótimo estado de conservação.",
     imagem: "imagens/goku.jpg",
-    whatsapp: "5585988465875"
+    whatsapp: "5585988465875",
+    disponivel: true
   }
 ];
 
@@ -84,6 +90,7 @@ const modalTituloEl = document.getElementById("modal-titulo");
 const modalLocalizacaoEl = document.getElementById("modal-localizacao");
 const modalDescricaoEl = document.getElementById("modal-descricao");
 const modalWhatsappEl = document.getElementById("modal-whatsapp");
+const modalCompartilharBtn = document.getElementById("modal-compartilhar");
 const fecharModalBtn = document.getElementById("fechar-modal");
 
 let filtroTipoAtual = "todos";
@@ -93,7 +100,12 @@ let termoBuscaAtual = "";
 let fotosModalAtual = [];
 let indiceFotoModalAtual = 0;
 let tituloModalAtual = "";
+let itemModalAtual = null;
 let toqueInicialX = 0;
+
+function itemEstaDisponivel(item) {
+  return item.disponivel !== false;
+}
 
 function normalizarTipo(valor) {
   if (!valor || typeof valor !== "string") return "";
@@ -168,6 +180,38 @@ function criarLinkWhatsApp(item) {
   return `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 }
 
+async function compartilharItem(item, botaoEl) {
+  if (!item || !botaoEl) return;
+  const etiqueta = obterEtiquetaTipo(item);
+  const textoCompartilhar = `Confira "${item.titulo}" (${etiqueta.texto}) em ${item.localizacao} no Acervo Livre: ${window.location.href}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: `${item.titulo} — Acervo Livre`,
+        text: textoCompartilhar,
+        url: window.location.href
+      });
+      return;
+    } catch (erro) {
+      if (erro && erro.name === "AbortError") {
+        return;
+      }
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(textoCompartilhar);
+    const textoOriginal = botaoEl.textContent;
+    botaoEl.textContent = "Link copiado!";
+    setTimeout(() => {
+      botaoEl.textContent = textoOriginal;
+    }, 1800);
+  } catch {
+    window.prompt("Copie o texto para compartilhar:", textoCompartilhar);
+  }
+}
+
 function renderizarFotoDoModal() {
   const srcAtual = fotosModalAtual[indiceFotoModalAtual] || IMAGEM_PADRAO;
   modalImgEl.src = srcAtual;
@@ -189,6 +233,7 @@ modalImgEl.addEventListener("error", () => {
 });
 
 function abrirModalItem(item, fotos) {
+  itemModalAtual = item;
   fotosModalAtual = fotos.length > 0 ? fotos.slice() : [IMAGEM_PADRAO];
   indiceFotoModalAtual = 0;
   tituloModalAtual = item.titulo;
@@ -197,6 +242,7 @@ function abrirModalItem(item, fotos) {
   modalLocalizacaoEl.textContent = item.localizacao;
   modalDescricaoEl.textContent = item.descricao;
   modalWhatsappEl.href = criarLinkWhatsApp(item);
+  modalCompartilharBtn.textContent = "Compartilhar";
 
   renderizarFotoDoModal();
   modalImagemEl.hidden = false;
@@ -208,6 +254,7 @@ function fecharModalItem() {
   modalImgEl.src = "";
   fotosModalAtual = [];
   indiceFotoModalAtual = 0;
+  itemModalAtual = null;
   document.body.classList.remove("modal-aberto");
 }
 
@@ -249,9 +296,14 @@ function criarCardItem(item) {
       <h3>${item.titulo}</h3>
       <p class="localizacao">${item.localizacao}</p>
       <p class="descricao">${item.descricao}</p>
-      <a href="${linkZap}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-        Tenho interesse (WhatsApp)
-      </a>
+      <div class="acoes-card">
+        <a href="${linkZap}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          Tenho interesse (WhatsApp)
+        </a>
+        <button type="button" class="btn-compartilhar">
+          Compartilhar
+        </button>
+      </div>
     </div>
   `;
 
@@ -264,6 +316,11 @@ function criarCardItem(item) {
 
   imgEl.addEventListener("click", () => {
     abrirModalItem(item, fotos);
+  });
+
+  const btnCompartilhar = card.querySelector(".btn-compartilhar");
+  btnCompartilhar.addEventListener("click", () => {
+    compartilharItem(item, btnCompartilhar);
   });
 
   return card;
@@ -297,6 +354,10 @@ function atualizarContador(quantidade) {
 }
 
 function itemCorrespondeAosFiltros(item) {
+  if (!itemEstaDisponivel(item)) {
+    return false;
+  }
+
   const tiposDoItem = obterTiposDoItem(item);
   const bateTipo =
     filtroTipoAtual === "todos" || tiposDoItem.includes(filtroTipoAtual);
@@ -373,6 +434,10 @@ filtroCategoria.addEventListener("change", (evento) => {
 });
 
 btnLimparFiltros.addEventListener("click", limparTodosFiltros);
+
+modalCompartilharBtn.addEventListener("click", () => {
+  compartilharItem(itemModalAtual, modalCompartilharBtn);
+});
 
 btnFotoAnteriorEl.addEventListener("click", mostrarFotoAnterior);
 btnFotoProximaEl.addEventListener("click", mostrarProximaFoto);
