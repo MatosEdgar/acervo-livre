@@ -34,9 +34,10 @@ const itens = [
     categoria: "Mangá",
     tipo: "venda",
     preco: "R$ 20,00",
+    localizacao: "Caucaia/CE",
     descricao: "Em perfeito estado de conservação. Sem qualquer marca de uso",
-    imagem: "imagens/Frente_Vagabond_1",
-    whatsapp: "5585988455875"
+    imagem: "imagens/Frente_Vagabond_1.jpeg",
+    whatsapp: "5585981919856"
   },
 
 
