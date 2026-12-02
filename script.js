@@ -3,20 +3,6 @@ const IMAGEM_PADRAO =
 
 const itens = [
   {
-    titulo: "Vagabond - volume 1",
-    categoria: "Mangá",
-    tipos: ["venda", "troca"],
-    preco: "R$ 20,00",
-    localizacao: "Caucaia/CE",
-    descricao: "Em perfeito estado de conservação. Sem qualquer marca de uso",
-    imagens: [
-      "imagens/Frente_Vagabond_1.jpeg",
-      "imagens/costa_vagabond_1.jpeg"
-    ],
-    whatsapp: "5585981919856",
-    disponivel: true
-  },
-  {
     titulo: "Os Senhores dos Anéis",
     categoria: "Livro",
     tipo: "troca",
@@ -26,6 +12,16 @@ const itens = [
     imagem: "imagens/osdosaneis.jpeg",
     whatsapp: "5585981919856",
     disponivel: true
+  },
+    {
+    titulo: "Vagabond - volume do 1 ao 7",
+    categoria: "Mangá",
+    tipos: ["venda", "troca"],
+    preco: "70,00",
+    localizacao: "Marechal Rondon (Jurema)",
+    descricao: "Todos estão sem qualquer marca de uso, em estado de novo.",
+    imagens: ["imagens/vagabond01.jpeg", "imagens/vagabond02.jpeg", "imagens/vagabond03.jpeg", "imagens/vagabond04.jpeg"],
+    whatsapp: "5585988465875"
   },
 ];
 
