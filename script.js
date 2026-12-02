@@ -39,7 +39,16 @@ const itens = [
     imagem: "imagens/Frente_Vagabond_1.jpeg",
     whatsapp: "5585981919856"
   },
-
+  {
+    titulo: "O Senhor dos Anéis - A Sociedade do Anel",
+    categoria: "Livro",
+    tipo: "venda",
+    preco: "R$ 25,00",
+    localizacao: "Caucaia - Jurema",
+    descricao: "Livro perfeitamente conservado. Sem marcas de uso.",
+    imagem: "imagens/osdosaneis.jpeg",
+    whatsapp: "5585981919856"
+  },
 
 ];
 
