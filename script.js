@@ -93,6 +93,7 @@ let termoBuscaAtual = "";
 let fotosModalAtual = [];
 let indiceFotoModalAtual = 0;
 let tituloModalAtual = "";
+let toqueInicialX = 0;
 
 function normalizarTipo(valor) {
   if (!valor || typeof valor !== "string") return "";
@@ -199,6 +200,7 @@ function abrirModalItem(item, fotos) {
 
   renderizarFotoDoModal();
   modalImagemEl.hidden = false;
+  document.body.classList.add("modal-aberto");
 }
 
 function fecharModalItem() {
@@ -206,6 +208,7 @@ function fecharModalItem() {
   modalImgEl.src = "";
   fotosModalAtual = [];
   indiceFotoModalAtual = 0;
+  document.body.classList.remove("modal-aberto");
 }
 
 function mostrarFotoAnterior() {
@@ -391,6 +394,26 @@ document.addEventListener("keydown", (evento) => {
     mostrarProximaFoto();
   }
 });
+
+modalImgEl.addEventListener("touchstart", (evento) => {
+  if (evento.touches.length === 1) {
+    toqueInicialX = evento.touches[0].clientX;
+  }
+}, { passive: true });
+
+modalImgEl.addEventListener("touchend", (evento) => {
+  if (fotosModalAtual.length <= 1 || evento.changedTouches.length === 0) return;
+  const toqueFinalX = evento.changedTouches[0].clientX;
+  const diferencaX = toqueFinalX - toqueInicialX;
+
+  if (Math.abs(diferencaX) > 45) {
+    if (diferencaX < 0) {
+      mostrarProximaFoto();
+    } else {
+      mostrarFotoAnterior();
+    }
+  }
+}, { passive: true });
 
 destacarBotaoAtivo(filtroTipoAtual);
 renderizarItens();

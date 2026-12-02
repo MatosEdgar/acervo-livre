@@ -11,6 +11,10 @@ body {
   line-height: 1.5;
 }
 
+body.modal-aberto {
+  overflow: hidden;
+}
+
 header {
   background-color: #1f2937;
   color: #ffffff;
@@ -320,6 +324,10 @@ h2 {
   gap: 10px;
 }
 
+.modal-galeria img {
+  touch-action: pan-y;
+}
+
 .modal-controles-foto {
   display: flex;
   align-items: center;
@@ -346,6 +354,12 @@ h2 {
   font-size: 0.9rem;
   font-weight: bold;
   color: #4b5563;
+}
+
+.btn-navegar-foto:hover,
+.btn-whatsapp:hover,
+.filtros button:hover {
+  filter: brightness(0.96);
 }
 
 footer {
