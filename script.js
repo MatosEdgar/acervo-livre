@@ -7,7 +7,7 @@ const itens = [
     localizacao: "Centro - Caucaia/CE",
     descricao: "Em ótimo estado, sem páginas rasgadas.",
     imagem: "https://via.placeholder.com/200x280?text=Naruto+Vol+1",
-    whatsapp: "5585999999999"
+    whatsapp: "5585988465875"
   },
   {
     titulo: "Dom Casmurro",
@@ -17,7 +17,7 @@ const itens = [
     localizacao: "Aldeota - Fortaleza/CE",
     descricao: "Troco por ficção científica ou suspense.",
     imagem: "https://via.placeholder.com/200x280?text=Dom+Casmurro",
-    whatsapp: "5585999999999"
+    whatsapp: "5585988465875"
   },
   {
     titulo: "Batman: Ano Um",
@@ -27,7 +27,7 @@ const itens = [
     localizacao: "Parangaba - Fortaleza/CE",
     descricao: "Doação para quem curte quadrinhos clássicos.",
     imagem: "https://via.placeholder.com/200x280?text=Batman+Ano+Um",
-    whatsapp: "5585999999999"
+    whatsapp: "5585988465875"
   }
 ];
 
