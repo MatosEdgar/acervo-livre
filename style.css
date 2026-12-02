@@ -139,12 +139,33 @@ h2 {
   flex-direction: column;
 }
 
+.card-midia {
+  position: relative;
+}
+
+.card-midia img {
+  display: block;
+}
+
 .card img {
   width: 100%;
   height: 260px;
   object-fit: cover;
   background-color: #f3f4f6;
   cursor: pointer;
+}
+
+.badge-fotos {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background-color: rgba(17, 24, 39, 0.85);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 999px;
+  pointer-events: none;
 }
 
 .card-conteudo {
@@ -292,6 +313,39 @@ h2 {
   margin-top: 12px;
   display: grid;
   gap: 8px;
+}
+
+.modal-galeria {
+  display: grid;
+  gap: 10px;
+}
+
+.modal-controles-foto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-controles-foto[hidden] {
+  display: none;
+}
+
+.btn-navegar-foto {
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #1f2937;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.88rem;
+}
+
+.modal-contador-foto {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #4b5563;
 }
 
 footer {

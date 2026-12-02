@@ -70,7 +70,14 @@
       <button type="button" id="fechar-modal" class="modal-fechar" aria-label="Fechar visualização ampliada">
         &times;
       </button>
-      <img id="modal-img" src="" alt="">
+      <div class="modal-galeria">
+        <img id="modal-img" src="" alt="">
+        <div id="modal-controles-foto" class="modal-controles-foto" hidden>
+          <button type="button" id="btn-foto-anterior" class="btn-navegar-foto">Anterior</button>
+          <span id="modal-contador-foto" class="modal-contador-foto">1 / 1</span>
+          <button type="button" id="btn-foto-proxima" class="btn-navegar-foto">Próxima</button>
+        </div>
+      </div>
       <div class="modal-info">
         <h3 id="modal-titulo"></h3>
         <p id="modal-localizacao" class="localizacao"></p>

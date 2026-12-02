@@ -39,7 +39,10 @@ const itens = [
     preco: "R$ 20,00",
     localizacao: "Caucaia/CE",
     descricao: "Em perfeito estado de conservação. Sem qualquer marca de uso",
-    imagem: "imagens/Frente_Vagabond_1.jpeg",
+    imagens: [
+      "imagens/Frente_Vagabond_1.jpeg",
+      "imagens/costa_vagabond_1.jpeg"
+    ],
     whatsapp: "5585981919856"
   },
   {
@@ -73,6 +76,10 @@ const contadorItensEl = document.getElementById("contador-itens");
 
 const modalImagemEl = document.getElementById("modal-imagem");
 const modalImgEl = document.getElementById("modal-img");
+const modalControlesFotoEl = document.getElementById("modal-controles-foto");
+const btnFotoAnteriorEl = document.getElementById("btn-foto-anterior");
+const btnFotoProximaEl = document.getElementById("btn-foto-proxima");
+const modalContadorFotoEl = document.getElementById("modal-contador-foto");
 const modalTituloEl = document.getElementById("modal-titulo");
 const modalLocalizacaoEl = document.getElementById("modal-localizacao");
 const modalDescricaoEl = document.getElementById("modal-descricao");
@@ -82,6 +89,24 @@ const fecharModalBtn = document.getElementById("fechar-modal");
 let filtroTipoAtual = "todos";
 let filtroCategoriaAtual = "todas";
 let termoBuscaAtual = "";
+
+let fotosModalAtual = [];
+let indiceFotoModalAtual = 0;
+let tituloModalAtual = "";
+
+function obterListaImagens(item) {
+  if (Array.isArray(item.imagens) && item.imagens.length > 0) {
+    return item.imagens
+      .map((src) => (typeof src === "string" ? src.trim() : ""))
+      .filter((src) => src !== "");
+  }
+
+  if (typeof item.imagem === "string" && item.imagem.trim() !== "") {
+    return [item.imagem.trim()];
+  }
+
+  return [IMAGEM_PADRAO];
+}
 
 function obterEtiquetaTipo(item) {
   if (item.tipo === "venda") {
@@ -98,34 +123,79 @@ function criarLinkWhatsApp(item) {
   return `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 }
 
-function abrirModalItem(item, srcAtual) {
+function renderizarFotoDoModal() {
+  const srcAtual = fotosModalAtual[indiceFotoModalAtual] || IMAGEM_PADRAO;
   modalImgEl.src = srcAtual;
-  modalImgEl.alt = `Capa ampliada de ${item.titulo}`;
+  modalImgEl.alt = `Foto ${indiceFotoModalAtual + 1} de ${fotosModalAtual.length} — ${tituloModalAtual}`;
+
+  if (fotosModalAtual.length > 1) {
+    modalControlesFotoEl.hidden = false;
+    modalContadorFotoEl.textContent = `${indiceFotoModalAtual + 1} / ${fotosModalAtual.length}`;
+  } else {
+    modalControlesFotoEl.hidden = true;
+  }
+}
+
+modalImgEl.addEventListener("error", () => {
+  if (modalImgEl.src !== IMAGEM_PADRAO) {
+    fotosModalAtual[indiceFotoModalAtual] = IMAGEM_PADRAO;
+    modalImgEl.src = IMAGEM_PADRAO;
+  }
+});
+
+function abrirModalItem(item, fotos) {
+  fotosModalAtual = fotos.length > 0 ? fotos.slice() : [IMAGEM_PADRAO];
+  indiceFotoModalAtual = 0;
+  tituloModalAtual = item.titulo;
+
   modalTituloEl.textContent = item.titulo;
   modalLocalizacaoEl.textContent = item.localizacao;
   modalDescricaoEl.textContent = item.descricao;
   modalWhatsappEl.href = criarLinkWhatsApp(item);
+
+  renderizarFotoDoModal();
   modalImagemEl.hidden = false;
 }
 
 function fecharModalItem() {
   modalImagemEl.hidden = true;
   modalImgEl.src = "";
+  fotosModalAtual = [];
+  indiceFotoModalAtual = 0;
+}
+
+function mostrarFotoAnterior() {
+  if (fotosModalAtual.length <= 1) return;
+  indiceFotoModalAtual =
+    (indiceFotoModalAtual - 1 + fotosModalAtual.length) % fotosModalAtual.length;
+  renderizarFotoDoModal();
+}
+
+function mostrarProximaFoto() {
+  if (fotosModalAtual.length <= 1) return;
+  indiceFotoModalAtual = (indiceFotoModalAtual + 1) % fotosModalAtual.length;
+  renderizarFotoDoModal();
 }
 
 function criarCardItem(item) {
   const etiqueta = obterEtiquetaTipo(item);
   const linkZap = criarLinkWhatsApp(item);
+  const fotos = obterListaImagens(item);
+  const primeiraFoto = fotos[0] || IMAGEM_PADRAO;
 
   const card = document.createElement("article");
   card.className = "card";
 
-  const srcImagem = item.imagem && item.imagem.trim() !== ""
-    ? item.imagem.trim()
-    : IMAGEM_PADRAO;
+  const seloFotos =
+    fotos.length > 1
+      ? `<span class="badge-fotos">${fotos.length} fotos</span>`
+      : "";
 
   card.innerHTML = `
-    <img src="${srcImagem}" alt="Capa de ${item.titulo}" loading="lazy">
+    <div class="card-midia">
+      <img src="${primeiraFoto}" alt="Capa de ${item.titulo}" loading="lazy">
+      ${seloFotos}
+    </div>
     <div class="card-conteudo">
       <span class="badge ${etiqueta.classe}">${etiqueta.texto}</span>
       <span class="categoria">${item.categoria}</span>
@@ -146,7 +216,7 @@ function criarCardItem(item) {
   });
 
   imgEl.addEventListener("click", () => {
-    abrirModalItem(item, imgEl.currentSrc || imgEl.src);
+    abrirModalItem(item, fotos);
   });
 
   return card;
@@ -254,6 +324,8 @@ filtroCategoria.addEventListener("change", (evento) => {
 
 btnLimparFiltros.addEventListener("click", limparTodosFiltros);
 
+btnFotoAnteriorEl.addEventListener("click", mostrarFotoAnterior);
+btnFotoProximaEl.addEventListener("click", mostrarProximaFoto);
 fecharModalBtn.addEventListener("click", fecharModalItem);
 
 modalImagemEl.addEventListener("click", (evento) => {
@@ -263,8 +335,13 @@ modalImagemEl.addEventListener("click", (evento) => {
 });
 
 document.addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape" && !modalImagemEl.hidden) {
+  if (modalImagemEl.hidden) return;
+  if (evento.key === "Escape") {
     fecharModalItem();
+  } else if (evento.key === "ArrowLeft") {
+    mostrarFotoAnterior();
+  } else if (evento.key === "ArrowRight") {
+    mostrarProximaFoto();
   }
 });
 
