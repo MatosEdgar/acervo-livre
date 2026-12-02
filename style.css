@@ -5,112 +5,136 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f4f5f7;
-  color: #1f2937;
+  font-family: Arial, sans-serif;
+  background-color: #f6f7f9;
+  color: #222222;
   line-height: 1.5;
 }
 
 header {
-  background-color: #1e3a8a;
+  background-color: #1f2937;
   color: #ffffff;
-  padding: 32px 20px;
+  padding: 28px 16px;
   text-align: center;
 }
 
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
 header p {
-  margin: 10px 0 20px;
-  font-size: 1.05rem;
+  margin-bottom: 16px;
+  color: #e5e7eb;
 }
 
 header a {
   display: inline-block;
-  background-color: #22c55e;
+  background-color: #2563eb;
   color: #ffffff;
   text-decoration: none;
-  font-weight: bold;
-  padding: 12px 20px;
+  padding: 10px 18px;
   border-radius: 6px;
+  font-weight: bold;
 }
 
 main {
-  max-width: 1000px;
-  margin: 30px auto;
-  padding: 0 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+section {
+  margin-bottom: 36px;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: 1.4rem;
 }
 
 .filtros {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 16px 0 24px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .filtros button {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border: 1px solid #cbd5e1;
   background-color: #ffffff;
-  color: #1f2937;
+  color: #222222;
   border-radius: 6px;
   cursor: pointer;
-  font-weight: bold;
+  font-size: 0.95rem;
 }
 
 .filtros button.ativo {
-  background-color: #1e3a8a;
+  background-color: #1f2937;
   color: #ffffff;
-  border-color: #1e3a8a;
+  border-color: #1f2937;
 }
 
 .controles-busca {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .controles-busca input,
 .controles-busca select {
-  padding: 10px 14px;
+  padding: 9px 12px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   background-color: #ffffff;
-  color: #1f2937;
   font-size: 0.95rem;
 }
 
 .controles-busca input {
-  flex: 1;
-  min-width: 220px;
+  flex: 1 1 240px;
 }
 
 .btn-limpar {
-  padding: 10px 14px;
-  border: 1px solid #cbd5e1;
+  padding: 9px 14px;
+  border: 1px solid #dc2626;
+  background-color: #ffffff;
+  color: #dc2626;
   border-radius: 6px;
-  background-color: #e2e8f0;
-  color: #1f2937;
-  font-weight: bold;
   cursor: pointer;
+  font-weight: bold;
 }
 
 .contador-itens {
-  margin-bottom: 18px;
-  font-size: 0.9rem;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
   color: #4b5563;
 }
 
 .lista-itens {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .lista-itens {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .lista-itens {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .card {
   background-color: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
 }
@@ -119,11 +143,12 @@ main {
   width: 100%;
   height: 260px;
   object-fit: cover;
-  background-color: #e5e7eb;
+  background-color: #f3f4f6;
+  cursor: pointer;
 }
 
 .card-conteudo {
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -132,26 +157,24 @@ main {
 
 .badge {
   display: inline-block;
-  width: fit-content;
+  align-self: flex-start;
   padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: bold;
+  color: #ffffff;
 }
 
 .badge.venda {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+  background-color: #16a34a;
 }
 
 .badge.troca {
-  background-color: #fef3c7;
-  color: #b45309;
+  background-color: #2563eb;
 }
 
 .badge.doacao {
-  background-color: #dcfce7;
-  color: #15803d;
+  background-color: #9333ea;
 }
 
 .categoria {
@@ -160,53 +183,120 @@ main {
   font-weight: bold;
 }
 
+.card h3 {
+  font-size: 1.1rem;
+}
+
 .localizacao {
   font-size: 0.9rem;
+  color: #374151;
+}
+
+.descricao {
+  font-size: 0.92rem;
   color: #4b5563;
 }
 
 .btn-whatsapp {
   margin-top: auto;
-  display: block;
+  display: inline-block;
   text-align: center;
+  text-decoration: none;
   background-color: #16a34a;
   color: #ffffff;
-  text-decoration: none;
-  padding: 10px;
+  padding: 10px 12px;
   border-radius: 6px;
   font-weight: bold;
+  font-size: 0.92rem;
 }
 
 #anunciar {
-  margin-top: 48px;
   background-color: #ffffff;
-  padding: 24px;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px;
+}
+
+#anunciar p {
+  margin-bottom: 10px;
 }
 
 .aviso-anuncio {
-  margin-top: 10px;
   font-size: 0.9rem;
   color: #4b5563;
 }
 
 #anunciar a {
   display: inline-block;
-  margin-top: 16px;
-  background-color: #1e3a8a;
+  margin-top: 6px;
+  background-color: #1f2937;
   color: #ffffff;
   text-decoration: none;
-  padding: 10px 18px;
+  padding: 10px 16px;
   border-radius: 6px;
   font-weight: bold;
 }
 
+.modal-imagem {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-imagem[hidden] {
+  display: none;
+}
+
+.modal-caixa {
+  position: relative;
+  background: #ffffff;
+  color: #222222;
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.modal-caixa img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #f3f4f6;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-info {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
 footer {
   text-align: center;
-  padding: 24px 16px;
+  padding: 20px 16px;
   color: #6b7280;
   font-size: 0.9rem;
-  margin-top: 40px;
 }

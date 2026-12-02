@@ -71,6 +71,14 @@ const filtroCategoria = document.getElementById("filtro-categoria");
 const btnLimparFiltros = document.getElementById("btn-limpar-filtros");
 const contadorItensEl = document.getElementById("contador-itens");
 
+const modalImagemEl = document.getElementById("modal-imagem");
+const modalImgEl = document.getElementById("modal-img");
+const modalTituloEl = document.getElementById("modal-titulo");
+const modalLocalizacaoEl = document.getElementById("modal-localizacao");
+const modalDescricaoEl = document.getElementById("modal-descricao");
+const modalWhatsappEl = document.getElementById("modal-whatsapp");
+const fecharModalBtn = document.getElementById("fechar-modal");
+
 let filtroTipoAtual = "todos";
 let filtroCategoriaAtual = "todas";
 let termoBuscaAtual = "";
@@ -88,6 +96,21 @@ function obterEtiquetaTipo(item) {
 function criarLinkWhatsApp(item) {
   const mensagem = `Olá! Vi o item "${item.titulo}" no Acervo Livre e tenho interesse.`;
   return `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+}
+
+function abrirModalItem(item, srcAtual) {
+  modalImgEl.src = srcAtual;
+  modalImgEl.alt = `Capa ampliada de ${item.titulo}`;
+  modalTituloEl.textContent = item.titulo;
+  modalLocalizacaoEl.textContent = item.localizacao;
+  modalDescricaoEl.textContent = item.descricao;
+  modalWhatsappEl.href = criarLinkWhatsApp(item);
+  modalImagemEl.hidden = false;
+}
+
+function fecharModalItem() {
+  modalImagemEl.hidden = true;
+  modalImgEl.src = "";
 }
 
 function criarCardItem(item) {
@@ -120,6 +143,10 @@ function criarCardItem(item) {
     if (imgEl.src !== IMAGEM_PADRAO) {
       imgEl.src = IMAGEM_PADRAO;
     }
+  });
+
+  imgEl.addEventListener("click", () => {
+    abrirModalItem(item, imgEl.currentSrc || imgEl.src);
   });
 
   return card;
@@ -226,6 +253,20 @@ filtroCategoria.addEventListener("change", (evento) => {
 });
 
 btnLimparFiltros.addEventListener("click", limparTodosFiltros);
+
+fecharModalBtn.addEventListener("click", fecharModalItem);
+
+modalImagemEl.addEventListener("click", (evento) => {
+  if (evento.target === modalImagemEl) {
+    fecharModalItem();
+  }
+});
+
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && !modalImagemEl.hidden) {
+    fecharModalItem();
+  }
+});
 
 destacarBotaoAtivo(filtroTipoAtual);
 renderizarItens();
