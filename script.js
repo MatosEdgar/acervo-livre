@@ -35,7 +35,7 @@ const itens = [
   {
     titulo: "Vagabond - volume 1",
     categoria: "Mangá",
-    tipo: "venda",
+    tipos: ["venda", "troca"],
     preco: "R$ 20,00",
     localizacao: "Caucaia/CE",
     descricao: "Em perfeito estado de conservação. Sem qualquer marca de uso",
@@ -94,6 +94,23 @@ let fotosModalAtual = [];
 let indiceFotoModalAtual = 0;
 let tituloModalAtual = "";
 
+function normalizarTipo(valor) {
+  if (!valor || typeof valor !== "string") return "";
+  const limpo = valor.trim().toLowerCase();
+  if (limpo === "doação") return "doacao";
+  return limpo;
+}
+
+function obterTiposDoItem(item) {
+  if (Array.isArray(item.tipos) && item.tipos.length > 0) {
+    return item.tipos.map(normalizarTipo).filter(Boolean);
+  }
+  if (typeof item.tipo === "string" && item.tipo.trim() !== "") {
+    return [normalizarTipo(item.tipo)].filter(Boolean);
+  }
+  return [];
+}
+
 function obterListaImagens(item) {
   if (Array.isArray(item.imagens) && item.imagens.length > 0) {
     return item.imagens
@@ -108,14 +125,41 @@ function obterListaImagens(item) {
   return [IMAGEM_PADRAO];
 }
 
+function formatarPreco(preco) {
+  if (!preco || typeof preco !== "string") return "";
+  const limpo = preco.trim();
+  if (!limpo) return "";
+  return limpo.toLowerCase().startsWith("r$") ? limpo : `R$ ${limpo}`;
+}
+
 function obterEtiquetaTipo(item) {
-  if (item.tipo === "venda") {
-    return { texto: `Venda - ${item.preco}`, classe: "venda" };
+  const tipos = obterTiposDoItem(item);
+  const temVenda = tipos.includes("venda");
+  const temTroca = tipos.includes("troca");
+  const temDoacao = tipos.includes("doacao");
+  const precoFormatado = formatarPreco(item.preco);
+
+  if (temVenda && temTroca) {
+    const rotuloVenda = precoFormatado ? `Venda - ${precoFormatado}` : "Venda";
+    return { texto: `${rotuloVenda} / Troca`, classe: "venda" };
   }
-  if (item.tipo === "troca") {
+
+  if (temVenda) {
+    return {
+      texto: precoFormatado ? `Venda - ${precoFormatado}` : "Venda",
+      classe: "venda"
+    };
+  }
+
+  if (temTroca) {
     return { texto: "Troca", classe: "troca" };
   }
-  return { texto: "Doação", classe: "doacao" };
+
+  if (temDoacao) {
+    return { texto: "Doação", classe: "doacao" };
+  }
+
+  return { texto: "Disponível", classe: "troca" };
 }
 
 function criarLinkWhatsApp(item) {
@@ -250,7 +294,10 @@ function atualizarContador(quantidade) {
 }
 
 function itemCorrespondeAosFiltros(item) {
-  const bateTipo = filtroTipoAtual === "todos" || item.tipo === filtroTipoAtual;
+  const tiposDoItem = obterTiposDoItem(item);
+  const bateTipo =
+    filtroTipoAtual === "todos" || tiposDoItem.includes(filtroTipoAtual);
+
   const bateCategoria =
     filtroCategoriaAtual === "todas" || item.categoria === filtroCategoriaAtual;
 
