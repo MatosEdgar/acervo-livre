@@ -28,7 +28,18 @@ const itens = [
     descricao: "Doação para quem curte quadrinhos clássicos.",
     imagem: "https://via.placeholder.com/200x280?text=Batman+Ano+Um",
     whatsapp: "5585999999999"
-  }
+  },
+  {
+    titulo: "Vagabond - volume 1",
+    categoria: "Mangá",
+    tipo: "venda",
+    preco: "R$ 20,00",
+    descricao: "Em perfeito estado de conservação. Sem qualquer marca de uso",
+    imagem: "imagens/Frente_Vagabond_1",
+    whatsapp: "5585988455875"
+  },
+
+
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
