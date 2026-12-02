@@ -1,3 +1,6 @@
+const IMAGEM_PADRAO =
+  "https://via.placeholder.com/200x280?text=Sem+Capa";
+
 const itens = [
   {
     titulo: "Naruto - Volume 1",
@@ -40,10 +43,10 @@ const itens = [
     whatsapp: "5585981919856"
   },
   {
-    titulo: "O Senhor dos Anéis - A Sociedade do Anel",
+    titulo: "Os Senhores dos Anéis",
     categoria: "Livro",
-    tipo: "venda",
-    preco: "R$ 25,00",
+    tipo: "troca",
+    preco: "",
     localizacao: "Caucaia - Jurema",
     descricao: "Livro perfeitamente conservado. Sem marcas de uso.",
     imagem: "imagens/osdosaneis.jpeg",
@@ -58,7 +61,7 @@ const itens = [
     descricao: "Em ótimo estado de conservação.",
     imagem: "imagens/goku.jpg",
     whatsapp: "5585988465875"
-  },
+  }
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
@@ -94,8 +97,12 @@ function criarCardItem(item) {
   const card = document.createElement("article");
   card.className = "card";
 
+  const srcImagem = item.imagem && item.imagem.trim() !== ""
+    ? item.imagem.trim()
+    : IMAGEM_PADRAO;
+
   card.innerHTML = `
-    <img src="${item.imagem}" alt="Capa de ${item.titulo}">
+    <img src="${srcImagem}" alt="Capa de ${item.titulo}" loading="lazy">
     <div class="card-conteudo">
       <span class="badge ${etiqueta.classe}">${etiqueta.texto}</span>
       <span class="categoria">${item.categoria}</span>
@@ -107,6 +114,13 @@ function criarCardItem(item) {
       </a>
     </div>
   `;
+
+  const imgEl = card.querySelector("img");
+  imgEl.addEventListener("error", () => {
+    if (imgEl.src !== IMAGEM_PADRAO) {
+      imgEl.src = IMAGEM_PADRAO;
+    }
+  });
 
   return card;
 }
@@ -165,7 +179,11 @@ function renderizarItens() {
   listaItensEl.innerHTML = "";
   atualizarVisibilidadeBotaoLimpar();
 
-  const itensFiltrados = itens.filter(itemCorrespondeAosFiltros);
+  const itensFiltrados = itens
+    .slice()
+    .reverse()
+    .filter(itemCorrespondeAosFiltros);
+
   atualizarContador(itensFiltrados.length);
 
   if (itensFiltrados.length === 0) {
