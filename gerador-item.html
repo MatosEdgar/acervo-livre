@@ -5,50 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Acervo Livre - Gerador de Item (Uso Interno)</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       font-family: Arial, sans-serif;
-      max-width: 720px;
+      max-width: 740px;
       margin: 24px auto;
-      padding: 0 16px;
-      line-height: 1.4;
+      padding: 0 16px 40px;
+      line-height: 1.45;
       background: #f6f7f9;
       color: #222;
     }
     h1 {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .aviso {
       background: #fff3cd;
       border: 1px solid #ffe69c;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 6px;
       margin-bottom: 18px;
       font-size: 14px;
     }
     form {
       background: #fff;
-      padding: 16px;
+      padding: 18px;
       border-radius: 8px;
       border: 1px solid #ddd;
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
-    label {
+    label.campo {
       display: grid;
-      gap: 4px;
+      gap: 5px;
       font-weight: bold;
       font-size: 14px;
     }
-    input, select, textarea {
-      padding: 8px 10px;
+    .grupo-opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 2px;
+    }
+    .opcao-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: normal;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
       border: 1px solid #bbb;
       border-radius: 6px;
       font-size: 14px;
       font-family: inherit;
     }
     textarea {
-      min-height: 70px;
+      min-height: 72px;
       resize: vertical;
+    }
+    .dica {
+      font-size: 12px;
+      color: #555;
+      font-weight: normal;
     }
     .acoes {
       display: flex;
@@ -57,7 +82,7 @@
       margin-top: 4px;
     }
     button {
-      padding: 10px 14px;
+      padding: 10px 15px;
       border: none;
       border-radius: 6px;
       cursor: pointer;
@@ -72,6 +97,11 @@
       background: #2da44e;
       color: #fff;
     }
+    h2 {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
     pre {
       background: #1e1e1e;
       color: #f8f8f2;
@@ -85,16 +115,16 @@
 <body>
   <h1>Gerador de Item — Acervo Livre</h1>
   <p class="aviso">
-    Ferramenta de apoio para montar o objeto do <strong>script.js</strong> a partir das respostas do Google Forms. Lembre-se de salvar a imagem dentro da pasta <code>imagens/</code> antes de publicar.
+    Ferramenta de apoio para montar o objeto do <strong>script.js</strong> a partir das respostas do Google Forms. Lembre-se de salvar todas as fotos dentro da pasta <code>imagens/</code> antes de publicar.
   </p>
 
   <form id="form-gerador">
-    <label>
+    <label class="campo">
       Título do item
       <input type="text" id="titulo" required placeholder="Ex: Vagabond - volume 1">
     </label>
 
-    <label>
+    <label class="campo">
       Categoria
       <select id="categoria">
         <option value="Livro">Livro</option>
@@ -103,36 +133,46 @@
       </select>
     </label>
 
-    <label>
-      Tipo de anúncio
-      <select id="tipo">
-        <option value="venda">Venda</option>
-        <option value="troca">Troca</option>
-        <option value="doacao">Doação</option>
-      </select>
+    <div class="campo">
+      <span>Tipo de anúncio (pode marcar Venda e Troca juntos)</span>
+      <div class="grupo-opcoes">
+        <label class="opcao-check">
+          <input type="checkbox" name="tipoAnuncio" value="venda" checked>
+          Venda
+        </label>
+        <label class="opcao-check">
+          <input type="checkbox" name="tipoAnuncio" value="troca">
+          Troca
+        </label>
+        <label class="opcao-check">
+          <input type="checkbox" name="tipoAnuncio" value="doacao">
+          Doação
+        </label>
+      </div>
+    </div>
+
+    <label class="campo" id="campo-preco-wrapper">
+      Preço (se Venda estiver marcada)
+      <input type="text" id="preco" placeholder="Ex: R$ 20,00 ou 20,00">
     </label>
 
-    <label>
-      Preço (se for venda)
-      <input type="text" id="preco" placeholder="Ex: R$ 20,00 (deixe vazio se não for venda)">
-    </label>
-
-    <label>
+    <label class="campo">
       Localização (Bairro / Cidade-UF)
       <input type="text" id="localizacao" required placeholder="Ex: Centro - Caucaia/CE">
     </label>
 
-    <label>
+    <label class="campo">
       Descrição / estado do item
       <textarea id="descricao" required placeholder="Ex: Em ótimo estado, sem páginas rasgadas."></textarea>
     </label>
 
-    <label>
-      Nome do arquivo na pasta imagens/ (com extensão)
-      <input type="text" id="nomeImagem" required placeholder="Ex: Frente_Vagabond_1.jpeg">
+    <label class="campo">
+      Nome(s) do(s) arquivo(s) na pasta imagens/
+      <input type="text" id="nomesImagens" required placeholder="Ex: frente.jpeg, verso.jpeg">
+      <span class="dica">Separe por vírgula se houver mais de uma foto.</span>
     </label>
 
-    <label>
+    <label class="campo">
       WhatsApp com código do país e DDD (somente números)
       <input type="text" id="whatsapp" required placeholder="Ex: 5585981919856">
     </label>
@@ -150,14 +190,35 @@
     const formGerador = document.getElementById("form-gerador");
     const saidaCodigo = document.getElementById("saida-codigo");
     const btnCopiar = document.getElementById("btn-copiar");
+    const checkboxesTipo = document.querySelectorAll('input[name="tipoAnuncio"]');
+    const campoPrecoWrapper = document.getElementById("campo-preco-wrapper");
+    const inputPreco = document.getElementById("preco");
 
     function escaparAspas(texto) {
       return texto.replaceAll('"', '\\"').trim();
     }
 
-    function normalizarCaminhoImagem(nomeArquivo) {
-      const limpo = nomeArquivo.trim().replace(/^imagens\//i, "");
-      return `imagens/${limpo}`;
+    function obterTiposSelecionados() {
+      return Array.from(checkboxesTipo)
+        .filter((cb) => cb.checked)
+        .map((cb) => cb.value);
+    }
+
+    function atualizarEstadoPreco() {
+      const tipos = obterTiposSelecionados();
+      const temVenda = tipos.includes("venda");
+      campoPrecoWrapper.style.display = temVenda ? "grid" : "none";
+      if (!temVenda) {
+        inputPreco.value = "";
+      }
+    }
+
+    function normalizarListaImagens(texto) {
+      return texto
+        .split(",")
+        .map((parte) => parte.trim().replace(/^imagens\//i, ""))
+        .filter((parte) => parte !== "")
+        .map((arquivo) => `imagens/${arquivo}`);
     }
 
     function normalizarWhatsApp(numero) {
@@ -165,29 +226,51 @@
     }
 
     function montarObjetoJS() {
+      const tipos = obterTiposSelecionados();
+      if (tipos.length === 0) {
+        return '// Selecione pelo menos um tipo de anúncio (Venda, Troca ou Doação).';
+      }
+
+      const imagens = normalizarListaImagens(document.getElementById("nomesImagens").value);
+      if (imagens.length === 0) {
+        return '// Informe pelo menos um nome de imagem.';
+      }
+
       const titulo = escaparAspas(document.getElementById("titulo").value);
       const categoria = document.getElementById("categoria").value;
-      const tipo = document.getElementById("tipo").value;
-      const precoRaw = document.getElementById("preco").value.trim();
-      const preco = tipo === "venda" ? escaparAspas(precoRaw) : "";
+      const temVenda = tipos.includes("venda");
+      const preco = temVenda ? escaparAspas(inputPreco.value) : "";
       const localizacao = escaparAspas(document.getElementById("localizacao").value);
       const descricao = escaparAspas(document.getElementById("descricao").value);
-      const imagem = normalizarCaminhoImagem(document.getElementById("nomeImagem").value);
       const whatsapp = normalizarWhatsApp(document.getElementById("whatsapp").value);
+
+      const linhaTipo =
+        tipos.length > 1
+          ? `    tipos: [${tipos.map((t) => `"${t}"`).join(", ")}],`
+          : `    tipo: "${tipos[0]}",`;
+
+      const linhaImagem =
+        imagens.length > 1
+          ? `    imagens: [${imagens.map((img) => `"${img}"`).join(", ")}],`
+          : `    imagem: "${imagens[0]}",`;
 
       return [
         "  {",
         `    titulo: "${titulo}",`,
         `    categoria: "${categoria}",`,
-        `    tipo: "${tipo}",`,
+        linhaTipo,
         `    preco: "${preco}",`,
         `    localizacao: "${localizacao}",`,
         `    descricao: "${descricao}",`,
-        `    imagem: "${imagem}",`,
+        linhaImagem,
         `    whatsapp: "${whatsapp}"`,
         "  },"
       ].join("\n");
     }
+
+    checkboxesTipo.forEach((cb) => {
+      cb.addEventListener("change", atualizarEstadoPreco);
+    });
 
     formGerador.addEventListener("submit", (evento) => {
       evento.preventDefault();
@@ -205,6 +288,8 @@
         btnCopiar.textContent = "Copiar código";
       }, 1500);
     });
+
+    atualizarEstadoPreco();
   </script>
 </body>
 </html>
