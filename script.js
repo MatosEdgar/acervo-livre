@@ -28,6 +28,16 @@ const itens = [
     imagens: ["imagens/star01.jpeg", "imagens/star02.jpeg", "imagens/star03.jpeg"],
     whatsapp: "5585988465875"
   },
+    {
+    titulo: "O Senhor dos Anéis - Trilogia",
+    categoria: "Livro",
+    tipos: ["venda", "troca"],
+    preco: "40,00",
+    localizacao: "Marechal Rondon (Jurema)",
+    descricao: "Livros com algumas páginas amareladas pelo tempo, fora isso não tem qualquer outro dano.",
+    imagens: ["imagens/osdn01.jpeg", "imagens/osdn02.jpeg", "imagens/osdn03.jpeg"],
+    whatsapp: "5585988465875"
+  },
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
