@@ -18,21 +18,7 @@ const itens = [
     whatsapp: "5585988465875",
     disponivel: true
   },
-  {
-    titulo: "Star Wars Clássicos 1 - Capa Dura",
-    categoria: "HQ",
-    tipo: ["venda", "troca"],
-    preco: "10,00",
-    localizacao: "Caucaia/CE",
-    descricao: "Em ótimo estado de conservação.",
-    imagens: [
-      "imagens/star01.jpeg",
-      "imagens/star02.jpeg",
-      "imagens/star03.jpeg"
-    ],
-    whatsapp: "5585981919856",
-    disponivel: true
-  }
+  
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
