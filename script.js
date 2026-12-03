@@ -18,7 +18,16 @@ const itens = [
     whatsapp: "5585988465875",
     disponivel: true
   },
-  
+    {
+    titulo: "Star Wars  Clássicos 1 - Capa Dura",
+    categoria: "HQ",
+    tipos: ["venda", "troca"],
+    preco: "10,00",
+    localizacao: "Marechal Rondon (Jurema)",
+    descricao: "Sem qualquer dano ou marca de uso.",
+    imagens: ["imagens/star01.jpeg", "imagens/star02.jpeg", "imagens/star03.jpeg"],
+    whatsapp: "5585988465875"
+  },
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
