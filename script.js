@@ -29,10 +29,10 @@ const itens = [
     whatsapp: "5585988465875"
   },
   {
-    titulo: "Star Wars",
-    categoria: "Livro",
-    tipo: "venda",
-    preco: "",
+    titulo: "Star Wars Clássicos 1 - Capa Dura",
+    categoria: "HQ",
+    tipo: ["venda", "troca"],
+    preco: "10,00",
     localizacao: "Caucaia/CE",
     descricao: "Em ótimo estado de conservação.",
     imagens: [
