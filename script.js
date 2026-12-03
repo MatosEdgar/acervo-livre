@@ -19,16 +19,6 @@ const itens = [
     disponivel: true
   },
   {
-    titulo: "O Senhor dos Anéis - Trilogia",
-    categoria: "Livro",
-    tipos: ["venda", "troca"],
-    preco: "40,00",
-    localizacao: "Marechal Rondon (Jurema)",
-    descricao: "Em perfeito estado de conservação, com apenas algumas páginas amareladas pelo tempo.",
-    imagens: ["imagens/osdn01.jpeg", "imagens/osdn02.jpeg", "imagens/osdn03.jpeg"],
-    whatsapp: "5585988465875"
-  },
-  {
     titulo: "Star Wars Clássicos 1 - Capa Dura",
     categoria: "HQ",
     tipo: ["venda", "troca"],
