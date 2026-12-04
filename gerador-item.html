@@ -3,256 +3,375 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acervo Livre - Gerador de Item (Uso Interno)</title>
+  <title>Acervo Livre - Gerador de Item</title>
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
+
     body {
-      font-family: Arial, sans-serif;
-      max-width: 740px;
-      margin: 24px auto;
-      padding: 0 16px 40px;
-      line-height: 1.45;
-      background: #f6f7f9;
-      color: #222;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 1.5rem 1rem 3rem;
     }
-    h1 {
-      margin-bottom: 8px;
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
     }
-    .aviso {
-      background: #fff3cd;
-      border: 1px solid #ffe69c;
-      padding: 12px 14px;
-      border-radius: 6px;
-      margin-bottom: 18px;
-      font-size: 14px;
-    }
-    form {
-      background: #fff;
-      padding: 18px;
+
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: 2.5px solid #0f172a;
       border-radius: 8px;
-      border: 1px solid #ddd;
-      display: grid;
-      gap: 14px;
+      box-shadow: 4px 4px 0 #0f172a;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
     }
-    label.campo {
-      display: grid;
-      gap: 5px;
-      font-weight: bold;
-      font-size: 14px;
+
+    .topo h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
     }
-    .grupo-opcoes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 2px;
+
+    .topo p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
     }
-    .opcao-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: normal;
-      font-size: 14px;
-      cursor: pointer;
+
+    .painel {
+      background-color: #ffffff;
+      border: 2.5px solid #0f172a;
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 #0f172a;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
     }
+
+    .campo {
+      margin-bottom: 1rem;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0f172a;
+      margin-bottom: 0.35rem;
+    }
+
+    .dica {
+      display: block;
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 0.25rem;
+    }
+
     input[type="text"],
     select,
     textarea {
       width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #bbb;
+      padding: 0.62rem 0.8rem;
+      border: 2px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 14px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background-color: #ffffff;
       font-family: inherit;
     }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #0f172a;
+    }
+
     textarea {
-      min-height: 72px;
+      min-height: 85px;
       resize: vertical;
     }
-    .dica {
-      font-size: 12px;
-      color: #555;
-      font-weight: normal;
+
+    .grupo-opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 0.2rem;
     }
+
+    .opcao-check {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600 !important;
+      cursor: pointer;
+    }
+
+    .linha-dupla {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
     .acoes {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
     }
+
     button {
-      padding: 10px 15px;
-      border: none;
+      border: 2px solid #0f172a;
       border-radius: 6px;
+      padding: 0.65rem 1.2rem;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: bold;
-      font-size: 14px;
+      box-shadow: 3px 3px 0 #0f172a;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
+
+    button:hover {
+      transform: translate(-1px, -1px);
+    }
+
     .btn-gerar {
-      background: #1f6feb;
-      color: #fff;
+      background-color: #2563eb;
+      color: #ffffff;
     }
+
+    .btn-gerar:hover {
+      background-color: #1d4ed8;
+    }
+
     .btn-copiar {
-      background: #2da44e;
-      color: #fff;
+      background-color: #16a34a;
+      color: #ffffff;
     }
-    h2 {
-      margin-top: 24px;
-      margin-bottom: 10px;
-      font-size: 18px;
+
+    .btn-copiar:hover {
+      background-color: #15803d;
     }
+
+    .btn-limpar {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .resultado-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .resultado-cabecalho h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .status-copia {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #16a34a;
+      min-height: 1.2em;
+    }
+
     pre {
-      background: #1e1e1e;
-      color: #f8f8f2;
-      padding: 14px;
-      border-radius: 8px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 6px;
       overflow-x: auto;
-      font-size: 13px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (max-width: 600px) {
+      .linha-dupla {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <h1>Gerador de Item — Acervo Livre</h1>
-  <p class="aviso">
-    Ferramenta de apoio para montar o objeto do <strong>script.js</strong> a partir das respostas do Google Forms. Lembre-se de salvar todas as fotos dentro da pasta <code>imagens/</code> antes de publicar.
-  </p>
+  <div class="container">
+    <header class="topo">
+      <h1>Acervo Livre — Gerador de Item</h1>
+      <p>Preencha os dados do anúncio para gerar o objeto pronto para colar no array <code>itens</code> do <code>script.js</code>.</p>
+    </header>
 
-  <form id="form-gerador">
-    <label class="campo">
-      Título do item
-      <input type="text" id="titulo" required placeholder="Ex: Vagabond - volume 1">
-    </label>
+    <form id="form-gerador" class="painel">
+      <div class="campo">
+        <label for="titulo">Título do item *</label>
+        <input type="text" id="titulo" required placeholder="Ex.: Vagabond - volume 1 ao 5 ou Revista Shonen Jump">
+      </div>
 
-    <label class="campo">
-      Categoria
-      <select id="categoria">
-        <option value="Livro">Livro</option>
-        <option value="HQ">HQ</option>
-        <option value="Mangá" selected>Mangá</option>
-      </select>
-    </label>
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="categoria">Categoria *</label>
+          <select id="categoria" required>
+            <option value="Livro">Livro</option>
+            <option value="HQ">HQ</option>
+            <option value="Mangá">Mangá</option>
+            <option value="Diversos">Diversos</option>
+          </select>
+        </div>
 
-    <div class="campo">
-      <span>Tipo de anúncio (pode marcar Venda e Troca juntos)</span>
-      <div class="grupo-opcoes">
+        <div class="campo">
+          <label for="preco">Preço (se houver venda)</label>
+          <input type="text" id="preco" placeholder="Ex.: 45,00 ou R$ 45,00">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Modalidade *</label>
+        <div class="grupo-opcoes">
+          <label class="opcao-check">
+            <input type="checkbox" name="tipo" value="venda">
+            Venda
+          </label>
+          <label class="opcao-check">
+            <input type="checkbox" name="tipo" value="troca">
+            Troca
+          </label>
+          <label class="opcao-check">
+            <input type="checkbox" name="tipo" value="doacao">
+            Doação
+          </label>
+        </div>
+      </div>
+
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="localizacao">Bairro / Cidade *</label>
+          <input type="text" id="localizacao" required placeholder="Ex.: Jurema, Caucaia/CE">
+        </div>
+
+        <div class="campo">
+          <label for="whatsapp">WhatsApp (DDD + número) *</label>
+          <input type="text" id="whatsapp" required placeholder="Ex.: 85988465875">
+          <span class="dica">Não precisa colocar 55; adicionamos automaticamente no link do WhatsApp.</span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="imagens">Arquivos de imagem (na pasta <code>imagens/</code>)</label>
+        <input type="text" id="imagens" placeholder="Ex.: item01.jpeg, item02.jpeg">
+        <span class="dica">Separe por vírgula se houver mais de uma foto. Deixe em branco para usar a capa padrão.</span>
+      </div>
+
+      <div class="campo">
+        <label for="descricao">Descrição / Estado de conservação *</label>
+        <textarea id="descricao" required placeholder="Ex.: Páginas íntegras, sem rasgos ou amassados."></textarea>
+      </div>
+
+      <div class="campo">
         <label class="opcao-check">
-          <input type="checkbox" name="tipoAnuncio" value="venda" checked>
-          Venda
-        </label>
-        <label class="opcao-check">
-          <input type="checkbox" name="tipoAnuncio" value="troca">
-          Troca
-        </label>
-        <label class="opcao-check">
-          <input type="checkbox" name="tipoAnuncio" value="doacao">
-          Doação
+          <input type="checkbox" id="disponivel" checked>
+          Item disponível para exibição no catálogo
         </label>
       </div>
-    </div>
 
-    <label class="campo" id="campo-preco-wrapper">
-      Preço (se Venda estiver marcada)
-      <input type="text" id="preco" placeholder="Ex: R$ 20,00 ou 20,00">
-    </label>
+      <div class="acoes">
+        <button type="submit" class="btn-gerar">Gerar código</button>
+        <button type="button" id="btn-copiar" class="btn-copiar">Copiar código</button>
+        <button type="button" id="btn-limpar" class="btn-limpar">Limpar campos</button>
+      </div>
+    </form>
 
-    <label class="campo">
-      Localização (Bairro / Cidade-UF)
-      <input type="text" id="localizacao" required placeholder="Ex: Centro - Caucaia/CE">
-    </label>
-
-    <label class="campo">
-      Descrição / estado do item
-      <textarea id="descricao" required placeholder="Ex: Em ótimo estado, sem páginas rasgadas."></textarea>
-    </label>
-
-    <label class="campo">
-      Nome(s) do(s) arquivo(s) na pasta imagens/
-      <input type="text" id="nomesImagens" required placeholder="Ex: frente.jpeg, verso.jpeg">
-      <span class="dica">Separe por vírgula se houver mais de uma foto.</span>
-    </label>
-
-    <label class="campo">
-      WhatsApp com código do país e DDD (somente números)
-      <input type="text" id="whatsapp" required placeholder="Ex: 5585981919856">
-    </label>
-
-    <div class="acoes">
-      <button type="submit" class="btn-gerar">Gerar código</button>
-      <button type="button" id="btn-copiar" class="btn-copiar">Copiar código</button>
-    </div>
-  </form>
-
-  <h2>Código para colar dentro de <code>const itens = [ ... ]</code></h2>
-  <pre id="saida-codigo">// Preencha o formulário acima e clique em "Gerar código".</pre>
+    <section class="painel" aria-label="Código gerado">
+      <div class="resultado-cabecalho">
+        <h2>Código gerado para o <code>script.js</code></h2>
+        <span id="status-copia" class="status-copia"></span>
+      </div>
+      <pre id="saida-codigo"></pre>
+    </section>
+  </div>
 
   <script>
-    const formGerador = document.getElementById("form-gerador");
-    const saidaCodigo = document.getElementById("saida-codigo");
-    const btnCopiar = document.getElementById("btn-copiar");
-    const checkboxesTipo = document.querySelectorAll('input[name="tipoAnuncio"]');
-    const campoPrecoWrapper = document.getElementById("campo-preco-wrapper");
-    const inputPreco = document.getElementById("preco");
+    const formEl = document.getElementById("form-gerador");
+    const saidaCodigoEl = document.getElementById("saida-codigo");
+    const statusCopiaEl = document.getElementById("status-copia");
+    const btnCopiarEl = document.getElementById("btn-copiar");
+    const btnLimparEl = document.getElementById("btn-limpar");
 
     function escaparAspas(texto) {
-      return texto.replaceAll('"', '\\"').trim();
+      return String(texto || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/"/g, '\\"')
+        .replace(/\r?\n/g, " ");
     }
 
-    function obterTiposSelecionados() {
-      return Array.from(checkboxesTipo)
-        .filter((cb) => cb.checked)
-        .map((cb) => cb.value);
-    }
-
-    function atualizarEstadoPreco() {
-      const tipos = obterTiposSelecionados();
-      const temVenda = tipos.includes("venda");
-      campoPrecoWrapper.style.display = temVenda ? "grid" : "none";
-      if (!temVenda) {
-        inputPreco.value = "";
+    function normalizarTelefone(valor) {
+      const digitos = String(valor || "").replace(/\D/g, "");
+      if (!digitos) return "";
+      if (digitos.startsWith("55") && digitos.length >= 12) {
+        return digitos;
       }
+      return `55${digitos}`;
     }
 
-    function normalizarListaImagens(texto) {
-      return texto
+    function formatarCaminhosImagens(entrada) {
+      const partes = String(entrada || "")
         .split(",")
-        .map((parte) => parte.trim().replace(/^imagens\//i, ""))
-        .filter((parte) => parte !== "")
-        .map((arquivo) => `imagens/${arquivo}`);
+        .map((item) => item.trim())
+        .filter(Boolean)
+        .map((nome) => {
+          if (
+            nome.startsWith("imagens/") ||
+            nome.startsWith("./imagens/") ||
+            nome.startsWith("http://") ||
+            nome.startsWith("https://")
+          ) {
+            return nome.replace(/^\.\//, "");
+          }
+          return `imagens/${nome}`;
+        });
+
+      return partes;
     }
 
-    function normalizarWhatsApp(numero) {
-      return numero.replace(/\D/g, "");
+    function limparPreco(valor) {
+      return String(valor || "")
+        .trim()
+        .replace(/^r\$\s*/i, "");
     }
 
-    function montarObjetoJS() {
-      const tipos = obterTiposSelecionados();
-      if (tipos.length === 0) {
-        return '// Selecione pelo menos um tipo de anúncio (Venda, Troca ou Doação).';
-      }
+    function montarObjetoItem() {
+      const titulo = escaparAspas(document.getElementById("titulo").value.trim());
+      const categoria = escaparAspas(document.getElementById("categoria").value);
+      const preco = escaparAspas(limparPreco(document.getElementById("preco").value));
+      const localizacao = escaparAspas(document.getElementById("localizacao").value.trim());
+      const whatsapp = normalizarTelefone(document.getElementById("whatsapp").value);
+      const descricao = escaparAspas(document.getElementById("descricao").value.trim());
+      const disponivel = document.getElementById("disponivel").checked;
 
-      const imagens = normalizarListaImagens(document.getElementById("nomesImagens").value);
-      if (imagens.length === 0) {
-        return '// Informe pelo menos um nome de imagem.';
-      }
+      const tiposSelecionados = Array.from(
+        document.querySelectorAll('input[name="tipo"]:checked')
+      ).map((input) => input.value);
 
-      const titulo = escaparAspas(document.getElementById("titulo").value);
-      const categoria = document.getElementById("categoria").value;
-      const temVenda = tipos.includes("venda");
-      const preco = temVenda ? escaparAspas(inputPreco.value) : "";
-      const localizacao = escaparAspas(document.getElementById("localizacao").value);
-      const descricao = escaparAspas(document.getElementById("descricao").value);
-      const whatsapp = normalizarWhatsApp(document.getElementById("whatsapp").value);
+      const tiposFinal = tiposSelecionados.length > 0 ? tiposSelecionados : ["troca"];
+      const imagensLista = formatarCaminhosImagens(document.getElementById("imagens").value);
 
       const linhaTipo =
-        tipos.length > 1
-          ? `    tipos: [${tipos.map((t) => `"${t}"`).join(", ")}],`
-          : `    tipo: "${tipos[0]}",`;
+        tiposFinal.length === 1
+          ? `    tipo: "${tiposFinal[0]}",`
+          : `    tipos: [${tiposFinal.map((t) => `"${t}"`).join(", ")}],`;
 
-      const linhaImagem =
-        imagens.length > 1
-          ? `    imagens: [${imagens.map((img) => `"${img}"`).join(", ")}],`
-          : `    imagem: "${imagens[0]}",`;
+      const linhaImagens =
+        imagensLista.length > 0
+          ? `    imagens: [\n${imagensLista.map((img) => `      "${escaparAspas(img)}"`).join(",\n")}\n    ],`
+          : `    imagem: "",`;
 
       return [
         "  {",
@@ -262,34 +381,52 @@
         `    preco: "${preco}",`,
         `    localizacao: "${localizacao}",`,
         `    descricao: "${descricao}",`,
-        linhaImagem,
-        `    whatsapp: "${whatsapp}"`,
+        linhaImagens,
+        `    whatsapp: "${whatsapp}",`,
+        `    disponivel: ${disponivel}`,
         "  },"
       ].join("\n");
     }
 
-    checkboxesTipo.forEach((cb) => {
-      cb.addEventListener("change", atualizarEstadoPreco);
-    });
-
-    formGerador.addEventListener("submit", (evento) => {
+    formEl.addEventListener("submit", (evento) => {
       evento.preventDefault();
-      saidaCodigo.textContent = montarObjetoJS();
-    });
-
-    btnCopiar.addEventListener("click", async () => {
-      const codigo = saidaCodigo.textContent;
-      if (!codigo.includes("titulo:")) {
+      const tiposMarcados = document.querySelectorAll('input[name="tipo"]:checked');
+      if (tiposMarcados.length === 0) {
+        alert("Selecione pelo menos uma modalidade: Venda, Troca ou Doação.");
         return;
       }
-      await navigator.clipboard.writeText(codigo);
-      btnCopiar.textContent = "Copiado!";
-      setTimeout(() => {
-        btnCopiar.textContent = "Copiar código";
-      }, 1500);
+
+      const telefoneLimpo = document.getElementById("whatsapp").value.replace(/\D/g, "");
+      if (telefoneLimpo.length < 10) {
+        alert("Informe um WhatsApp válido com DDD + número (ex.: 85988465875).");
+        return;
+      }
+
+      saidaCodigoEl.textContent = montarObjetoItem();
+      statusCopiaEl.textContent = "";
     });
 
-    atualizarEstadoPreco();
+    btnCopiarEl.addEventListener("click", async () => {
+      const codigo = saidaCodigoEl.textContent.trim();
+      if (!codigo) {
+        statusCopiaEl.textContent = "Gere o código primeiro.";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(codigo);
+        statusCopiaEl.textContent = "Código copiado!";
+      } catch {
+        statusCopiaEl.textContent = "Selecione e copie manualmente.";
+      }
+    });
+
+    btnLimparEl.addEventListener("click", () => {
+      formEl.reset();
+      document.getElementById("disponivel").checked = true;
+      saidaCodigoEl.textContent = "";
+      statusCopiaEl.textContent = "";
+    });
   </script>
 </body>
 </html>

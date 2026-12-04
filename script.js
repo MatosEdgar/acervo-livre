@@ -15,29 +15,39 @@ const itens = [
       "imagens/vagabond03.jpeg",
       "imagens/vagabond04.jpeg"
     ],
-    whatsapp: "5585988465875",
+    whatsapp: "85988465875",
     disponivel: true
   },
-    {
-    titulo: "Star Wars  Clássicos 1 - Capa Dura",
-    categoria: "HQ",
-    tipos: ["venda", "troca"],
-    preco: "10,00",
-    localizacao: "Marechal Rondon (Jurema)",
-    descricao: "Sem qualquer dano ou marca de uso.",
-    imagens: ["imagens/star01.jpeg", "imagens/star02.jpeg", "imagens/star03.jpeg"],
-    whatsapp: "5585988465875"
-  },
-    {
-    titulo: "O Senhor dos Anéis - Trilogia",
+  {
+    titulo: "Os Senhores dos Anéis",
     categoria: "Livro",
-    tipos: ["venda", "troca"],
-    preco: "40,00",
-    localizacao: "Marechal Rondon (Jurema)",
-    descricao: "Livros com algumas páginas amareladas pelo tempo, fora isso não tem qualquer outro dano.",
-    imagens: ["imagens/osdn01.jpeg", "imagens/osdn02.jpeg", "imagens/osdn03.jpeg"],
-    whatsapp: "5585988465875"
+    tipo: "troca",
+    preco: "",
+    localizacao: "Caucaia - Jurema",
+    descricao: "Livro perfeitamente conservado. Sem marcas de uso.",
+    imagens: [
+      "imagens/osdn01.jpeg",
+      "imagens/osdn02.jpeg",
+      "imagens/osdn03.jpeg"
+    ],
+    whatsapp: "85981919856",
+    disponivel: true
   },
+  {
+    titulo: "Star Wars",
+    categoria: "Livro",
+    tipo: "venda",
+    preco: "",
+    localizacao: "Caucaia/CE",
+    descricao: "Em ótimo estado de conservação.",
+    imagens: [
+      "imagens/star01.jpeg",
+      "imagens/star02.jpeg",
+      "imagens/star03.jpeg"
+    ],
+    whatsapp: "85981919856",
+    disponivel: true
+  }
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
@@ -142,9 +152,20 @@ function obterEtiquetaTipo(item) {
   return { texto: "Disponível", classe: "troca" };
 }
 
+function normalizarTelefoneWhatsApp(telefone) {
+  if (!telefone) return "";
+  const digitos = String(telefone).replace(/\D/g, "");
+  if (!digitos) return "";
+  if (digitos.startsWith("55") && digitos.length >= 12) {
+    return digitos;
+  }
+  return `55${digitos}`;
+}
+
 function criarLinkWhatsApp(item) {
+  const numeroFormatado = normalizarTelefoneWhatsApp(item.whatsapp);
   const mensagem = `Olá! Vi o item "${item.titulo}" no Acervo Livre e tenho interesse.`;
-  return `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+  return `https://wa.me/${numeroFormatado}?text=${encodeURIComponent(mensagem)}`;
 }
 
 async function compartilharItem(item, botaoEl) {
