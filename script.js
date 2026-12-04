@@ -48,21 +48,6 @@ const itens = [
     whatsapp: "85981919856",
     disponivel: true
   },
-  {
-    titulo: "The Grinch",
-    categoria: "Livro",
-    tipo: "doacao",
-    preco: "",
-    localizacao: "Benfica - Jurema",
-    descricao: "Em perfeito estado.",
-    imagens: [
-      "imagens/debora01.jpeg",
-      "imagens/debora02.jpeg",
-      "imagens/debora03.jpeg"
-    ],
-    whatsapp: "5585981919856",
-    disponivel: true
-  },
 ];
 
 const listaItensEl = document.getElementById("lista-itens");
