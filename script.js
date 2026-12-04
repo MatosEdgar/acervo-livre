@@ -47,7 +47,7 @@ const itens = [
     ],
     whatsapp: "85981919856",
     disponivel: true
-  }
+  },
   {
     titulo: "The Grinch",
     categoria: "Livro",
