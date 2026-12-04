@@ -51,7 +51,7 @@ const itens = [
   {
     titulo: "The Grinch",
     categoria: "Livro",
-    tipo: "doacao",
+    tipos: "doacao",
     preco: "",
     localizacao: "Benfica - Jurema",
     descricao: "Em perfeito estado.",
