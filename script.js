@@ -21,7 +21,7 @@ const itens = [
   {
     titulo: "Os Senhores dos Anéis",
     categoria: "Livro",
-    tipo: ["venda", "troca"], 
+    tipos: ["venda", "troca"], 
     preco: "40,00",
     localizacao: "Caucaia - Jurema",
     descricao: "Livro perfeitamente conservado. Sem marcas de uso. Apenas com algumas páginas amareladas pelo tempo",
@@ -36,7 +36,7 @@ const itens = [
   {
     titulo: "Star Wars Clássicos 1 - Capa Dura",
     categoria: "Livro",
-    tipo: ["venda", "troca"],
+    tipos: ["venda", "troca"],
     preco: "10,00",
     localizacao: "Caucaia/CE",
     descricao: "Em ótimo estado de conservação.",
